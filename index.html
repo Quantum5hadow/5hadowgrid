@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5HADOW GRID</title>
+    <meta name="description"
+        content="A stealth-action maze game. Place bombs, dodge enemies, collect loot, and blast your way to the exit.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <div class="screen" id="screen-menu">
+        <div class="screen-title">5HADOW GRID</div>
+        <div class="screen-sub">SURVIVE THE GRID</div>
+        <div class="screen-desc">
+            Navigate the <span>maze</span>. Dodge <span>enemy patrols</span>.<br>
+            Place <span>bombs</span> to blast through walls and enemies.<br>
+            Grab every <span>collectible</span>. Collect <span>power-ups</span>.<br>
+            Reach the <span>exit</span> &mdash; if you can.
+        </div>
+        <button class="btn-main" id="btn-deploy">DEPLOY</button>
+        <div class="screen-stat">WASD &mdash; MOVE &nbsp;&nbsp; SPACE &mdash; DASH &nbsp;&nbsp; E &mdash; BOMB</div>
+        <div id="best-display">BEST LEVEL <span id="best-val">&mdash;</span></div>
+    </div>
+
+    <div class="screen hidden" id="screen-over">
+        <div class="screen-title screen-title--small" id="over-title">DETECTED</div>
+        <div class="screen-sub" id="over-sub">SIGNAL TERMINATED</div>
+        <div class="divider"></div>
+        <div class="result-score fail" id="over-score">0</div>
+        <div class="screen-stat">SCORE</div>
+        <div class="screen-stat" id="over-level-stat"></div>
+        <div class="divider"></div>
+        <button class="btn-main danger-btn" id="btn-retry">RETRY</button>
+        <button class="btn-main btn-secondary" id="btn-menu-from-over">MENU</button>
+    </div>
+
+    <div class="screen hidden" id="screen-breakdown">
+        <div class="screen-title screen-title--small screen-title--blue">LEVEL CLEAR</div>
+        <div class="screen-sub screen-sub--blue" id="breakdown-level-label">LEVEL 01</div>
+        <div class="divider"></div>
+        <div class="breakdown-grid">
+            <div class="breakdown-row">
+                <span class="breakdown-label">Loot Collected</span>
+                <span class="breakdown-value" id="bd-shards">0</span>
+            </div>
+            <div class="breakdown-row">
+                <span class="breakdown-label">Enemies Killed</span>
+                <span class="breakdown-value" id="bd-kills">0</span>
+            </div>
+            <div class="breakdown-row">
+                <span class="breakdown-label">Time Bonus</span>
+                <span class="breakdown-value" id="bd-time">0</span>
+            </div>
+            <div class="breakdown-row">
+                <span class="breakdown-label">Stealth Bonus</span>
+                <span class="breakdown-value" id="bd-stealth">0</span>
+            </div>
+            <div class="breakdown-row">
+                <span class="breakdown-label">Lives Remaining</span>
+                <span class="breakdown-value" id="bd-lives">0</span>
+            </div>
+            <div class="breakdown-row breakdown-row--total">
+                <span class="breakdown-label">Level Total</span>
+                <span class="breakdown-value" id="bd-total">0</span>
+            </div>
+        </div>
+        <div class="divider"></div>
+        <div class="result-score result-score--blue" id="bd-running-score">0</div>
+        <div class="screen-stat">RUNNING SCORE</div>
+        <div class="divider"></div>
+        <button class="btn-main btn-blue" id="btn-continue">CONTINUE</button>
+    </div>
+
+    <div id="wrapper">
+        <div id="hud">
+            <div class="hud-block">
+                <div class="hud-label">Level</div>
+                <div class="hud-value" id="hud-level">01</div>
+            </div>
+            <div class="hud-block hud-block--center">
+                <div class="hud-label">Status</div>
+                <div id="alert-bar">CLEAR</div>
+            </div>
+            <div class="hud-block hud-block--center">
+                <div class="hud-label">Loot</div>
+                <div class="hud-value" id="hud-shards">0/0</div>
+            </div>
+            <div class="hud-block hud-block--center">
+                <div class="hud-label">Bombs</div>
+                <div class="hud-value" id="hud-bombs">3</div>
+            </div>
+            <div class="hud-block hud-block--right">
+                <div class="hud-label">Score</div>
+                <div class="hud-value" id="hud-score">0</div>
+            </div>
+        </div>
+        <canvas id="canvas" width="700" height="500"></canvas>
+        <div id="bottom-bar">
+            <div class="controls-hint">WASD &mdash; MOVE &nbsp; E &mdash; BOMB</div>
+            <div class="controls-hint" id="hud-dash">
+                <span class="dash-label">DASH</span>
+                <span class="dash-bar-outer">
+                    <span class="dash-bar-inner" id="dash-fill"></span>
+                </span>
+            </div>
+            <div class="controls-hint" id="hud-lives">&#9670; &#9670; &#9670;</div>
+            <div class="controls-hint" id="hud-power">PWR: &mdash;</div>
+        </div>
+    </div>
+
+    <div id="death-overlay" class="death-overlay hidden"></div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,17 @@
+# dependencies
+node_modules/
+
+# os
+Thumbs.db
+.DS_Store
+Desktop.ini
+
+# editor
+.vscode/
+*.swp
+*.swo
+*~
+
+# misc
+*.log
+.env
