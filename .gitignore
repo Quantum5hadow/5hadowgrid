@@ -1,6 +1,11 @@
 # dependencies
 node_modules/
 
+# build script
+build_history.ps1
+.progress
+gar draft.txt
+
 # os
 Thumbs.db
 .DS_Store
